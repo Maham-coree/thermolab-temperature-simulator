@@ -11,6 +11,18 @@ ThermoLab's Streamlit frontend runs the existing mathematical engine directly in
 
 No Streamlit secrets are required for the current application.
 
+## If deployment logs show Uvicorn
+
+A traceback mentioning Uvicorn importing `backend.main:app` means the deployed process is starting the standalone API instead of the Streamlit frontend. The repository has no Uvicorn startup configuration; that command is only for local API development.
+
+In the Streamlit Community Cloud app settings, confirm that:
+
+- The selected repository and branch contain the project root, including both `app.py` and the `backend/` directory.
+- **Main file path** is `app.py`, not `backend/main.py` or `backend.main:app`.
+- No custom Uvicorn start command is being used. Community Cloud should launch the selected Streamlit main file.
+
+If the deployment is actually running on a different hosting service, set its project/root directory to the directory containing `app.py` and `backend/`, and use that service's Streamlit start command rather than `uvicorn backend.main:app`. The exact command syntax depends on that host.
+
 ## Runtime architecture
 
 - The frontend validates simulation and comparison inputs with the shared Pydantic request models.

@@ -16,12 +16,17 @@ ThermoLab is an interactive laboratory for exploring how an object's temperature
 ## Features
 
 - Streamlit dashboard with Home, Simulator, Mathematics, Experiments, and About sections.
+- Midnight-navy and teal scientific design system with responsive cards, charts, and accessible navigation.
 - Cooling, heating, and equilibrium mode detection.
+- Live parameter explorer with current temperature, temperature gap, derivative, and equilibrium status.
+- Interactive Real Analysis explorations for limits, continuity, derivatives, exponential decay, and model applications.
 - Validated simulation controls for temperatures, rate constant, duration, time unit, and graph resolution.
 - Three interactive Plotly visualizations: temperature, rate of change, and temperature difference.
 - Metrics for initial/final temperatures, ambient temperature, temperature difference, and initial/final rates.
 - Full simulation data table and CSV download.
-- Side-by-side comparison for the three required scenarios and saved custom experiments.
+- Editable virtual experiment matrix for 2–10 uniquely named trials, with calculated temperature/rate comparisons and combined CSV export.
+- Cooling-constant comparison and side-by-side comparison for required scenarios and saved custom experiments.
+- Validated downloadable PDF reports for individual simulations and virtual experiments, including vector temperature charts.
 - Independent FastAPI service with input validation and interactive API documentation.
 - Automated mathematical and API tests.
 
@@ -76,11 +81,12 @@ If \(T_0>T_s\), then \(T'(t)<0\) and the object cools. If \(T_0<T_s\), then \(T'
 - **Backend:** FastAPI, Pydantic
 - **Calculations:** NumPy
 - **Tables and CSV:** Pandas
+- **PDF reports:** ReportLab
 - **Testing:** Pytest and FastAPI's TestClient
 
 ## Project architecture
 
-The Streamlit interface validates inputs with the shared Pydantic request schemas and calls the NumPy mathematical engine directly. This lets the frontend run without a separate backend service. FastAPI remains an independent local API and uses the same service and mathematical-engine functions.
+The Streamlit interface validates inputs with the shared Pydantic request schemas and calls the NumPy mathematical engine directly. The virtual experiment matrix uses a shared backend service to validate trial sets and calculate each run through that same engine. This lets the frontend run without a separate backend service. FastAPI remains an independent local API and uses the same service and mathematical-engine functions.
 
 ```text
 temperature_simulator/
@@ -89,6 +95,7 @@ temperature_simulator/
 │   ├── __init__.py
 │   ├── main.py
 │   ├── math_engine.py
+│   ├── reporting.py
 │   ├── schemas.py
 │   └── services.py
 ├── tests/
@@ -176,7 +183,7 @@ Run all unit and API tests from the project root:
 python -m pytest -q
 ```
 
-The tests cover the three required experiments, the analytical final-temperature and derivative values, heating/cooling/equilibrium, short durations, graph resolution, invalid inputs, and the API routes.
+The tests cover the analytical model and API, virtual experiment validation and calculations, the interactive learning modules, PDF report generation and validation, and Streamlit integration. The current suite has 47 passing tests.
 
 ## Required experimental scenarios
 

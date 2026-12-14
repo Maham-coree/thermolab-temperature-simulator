@@ -2,7 +2,12 @@ import math
 
 import pytest
 
-from backend.math_engine import simulate, temperature_at_time
+from backend.math_engine import (
+    classify_temperature_state,
+    derivative_at_time,
+    simulate,
+    temperature_at_time,
+)
 
 
 @pytest.mark.parametrize(
@@ -66,6 +71,28 @@ def test_very_short_duration_keeps_both_endpoints():
     assert result["time"] == [0.0, 1e-8]
     assert result["temperature"][0] == 90
     assert 25 < result["temperature"][-1] < 90
+
+
+def test_derivative_at_time_uses_the_newton_model():
+    assert math.isclose(
+        derivative_at_time(90, 25, 0.08, 10),
+        -0.08 * 65 * math.exp(-0.08 * 10),
+        rel_tol=1e-12,
+    )
+
+
+@pytest.mark.parametrize(
+    ("initial", "ambient", "temperature", "expected"),
+    [
+        (25, 25, 25, "equilibrium"),
+        (90, 25, 25, "approaching_equilibrium"),
+        (90, 25, 25.1, "approaching_equilibrium"),
+        (90, 25, 80, "cooling"),
+        (5, 25, 10, "heating"),
+    ],
+)
+def test_live_temperature_status(initial, ambient, temperature, expected):
+    assert classify_temperature_state(initial, ambient, temperature) == expected
 
 
 @pytest.mark.parametrize(

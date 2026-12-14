@@ -39,6 +39,37 @@ def temperature_at_time(
     return float(ambient + (initial - ambient) * math.exp(-float(k) * float(time)))
 
 
+def derivative_at_time(
+    initial_temp: float,
+    ambient_temp: float,
+    k: float,
+    time: float,
+) -> float:
+    """Return T'(t) = -k(T0 - Ts)e^(-kt) for a nonnegative time."""
+    initial = _validate_temperature("Initial temperature", initial_temp)
+    ambient = _validate_temperature("Surrounding temperature", ambient_temp)
+    if isinstance(k, bool) or not isinstance(k, Real) or not math.isfinite(float(k)) or k <= 0:
+        raise ValueError("Rate constant k must be a finite positive number.")
+    if isinstance(time, bool) or not isinstance(time, Real) or not math.isfinite(float(time)) or time < 0:
+        raise ValueError("Time must be a finite nonnegative number.")
+    return float(-float(k) * (initial - ambient) * math.exp(-float(k) * float(time)))
+
+
+def classify_temperature_state(
+    initial_temp: float,
+    ambient_temp: float,
+    temperature: float,
+) -> str:
+    """Classify a live temperature as equilibrium, converging, cooling, or heating."""
+    initial_difference = float(initial_temp) - float(ambient_temp)
+    difference = float(temperature) - float(ambient_temp)
+    if initial_difference == 0:
+        return "equilibrium"
+    if abs(difference) <= max(0.05 * abs(initial_difference), 0.05):
+        return "approaching_equilibrium"
+    return "cooling" if initial_difference > 0 else "heating"
+
+
 def simulate(
     initial_temp: float,
     ambient_temp: float,

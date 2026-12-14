@@ -124,12 +124,16 @@ Run the suite from the project root in PowerShell:
 .\venv\Scripts\python.exe -m pytest -q
 ```
 
-**Result during this review: 23 passed.** The suite includes:
+**Result during this review: 47 passed.** The suite includes:
 
 - The three required scenarios, checked against the analytical temperature and derivative.
 - Initial-temperature preservation, heating/cooling direction, equilibrium, and approach toward ambient temperature.
 - Very short durations and graph resolutions of 2, 20, 301, and 1001 points.
 - Invalid rate constants, temperatures below absolute zero, zero duration, and invalid graph resolution.
+- Virtual experiment matrix validation and calculations, including invalid trial names.
+- Interactive limit, continuity, derivative, concept, and application learning views.
+- PDF report generation for simulation/experiment inputs and invalid report configurations.
+- Streamlit simulation integration and PDF download controls.
 - API root and health routes, simulation and comparison responses, and validation responses for invalid inputs.
 
 Python syntax was also checked with:
@@ -146,7 +150,7 @@ These are functional checks performed during review; they are not additional per
 
 | Area | Check performed | Result |
 |---|---|---|
-| Navigation | Rendered Home, Simulator, Mathematics, Experiments, and About using Streamlit AppTest | Pass |
+| Navigation and learning modules | Exercised Home, Simulator, Mathematics, Experiments, and About; all six Mathematics views rendered without AppTest exceptions | Pass |
 | Frontend calculation path | Ran simulations in the Streamlit app through its in-process math-engine integration, without a FastAPI server | Pass |
 | Cooling, heating, and equilibrium | Verified the shared engine results through the API and the Streamlit simulator | Pass |
 | Graphs and metrics | Confirmed three Plotly charts and six result metrics appear after a run | Pass |
@@ -155,7 +159,10 @@ These are functional checks performed during review; they are not additional per
 | Reset | Reset simulator results and reset saved experiments/comparison | Pass |
 | API validation | A negative \(k\) request returned HTTP 422; root, health, simulation, and comparison requests returned successful responses | Pass |
 | Input validation | Invalid request values are rejected by the shared Pydantic request schemas; invalid API requests return HTTP 422 | Pass |
-| Responsive layout | Inspected the rendered page at desktop (1440 × 1000) and narrow (390 × 844) viewport sizes | Pass |
+| Responsive layout | Inspected the rendered Home page at desktop (1440 × 1000) and narrow (390 × 844); document width matched the viewport in both sizes | Pass |
+| PDF reports | Generated valid PDF output with vector temperature charts; verified the PDF signature/EOF and report validation tests | Pass |
+
+The browser viewport check covered the Home page. Interactions and all learning views were validated with Streamlit AppTest; the sidebar navigation interaction was not independently confirmed in the browser.
 
 ## Validation and units
 

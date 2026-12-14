@@ -1,10 +1,12 @@
 [theme]
-base = "light"
-primaryColor = "#167A7C"
-backgroundColor = "#F4F7FB"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#18324D"
-borderColor = "#E3EAF1"
+base = "dark"
+primaryColor = "#128B8D"
+backgroundColor = "#081521"
+secondaryBackgroundColor = "#102332"
+textColor = "#E6F0F3"
+borderColor = "#294354"
+codeBackgroundColor = "#0D1D29"
+codeTextColor = "#A6E5DC"
 baseRadius = "large"
 buttonRadius = "medium"
 baseFontSize = 15
@@ -16,11 +18,15 @@ showSidebarBorder = true
 linkUnderline = false
 font = "sans-serif"
 headingFont = "sans-serif"
-chartCategoricalColors = ["#168B9A", "#E69A42", "#5267BD", "#B35F8E", "#59966A", "#A46D39"]
+chartCategoricalColors = ["#42C7C4", "#F2AD62", "#7F9CFF", "#D77FB0", "#78C79A", "#C89A65"]
+blueColor = "#6FA8FF"
+greenColor = "#52C5A0"
+orangeColor = "#F2AD62"
+redColor = "#FF7D87"
 
 [theme.sidebar]
-backgroundColor = "#EDF3F7"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#18324D"
-primaryColor = "#167A7C"
-borderColor = "#DFE7EF"
+backgroundColor = "#0B1C29"
+secondaryBackgroundColor = "#102332"
+textColor = "#E6F0F3"
+primaryColor = "#128B8D"
+borderColor = "#294354"

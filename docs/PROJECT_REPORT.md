@@ -11,7 +11,7 @@
 
 ThermoLab is an interactive educational application for exploring how the temperature of an object changes when it is placed in surroundings at a different constant temperature. The project implements Newton's law of cooling and heating as an exponential function and presents the resulting temperature and rate profiles through an interactive web interface.
 
-The project connects the physical model to Real Analysis topics including exponential functions, limits, continuity, derivatives, and convergence of sampled sequences. The Streamlit frontend validates inputs and calls the shared NumPy mathematical engine directly, while an independent FastAPI application exposes the same engine for local API use. Plotly displays the graphs, and Pandas prepares the results table and CSV export. Tests verify the required experiments, equilibrium, input validation, and API behavior.
+The project connects the physical model to Real Analysis topics including exponential functions, limits, continuity, derivatives, and convergence of sampled sequences. Interactive learning tools let users investigate these concepts with model-backed calculations. The Streamlit frontend validates inputs and calls the shared NumPy mathematical engine directly, while an independent FastAPI application exposes the same engine for local API use. Plotly displays the graphs, Pandas prepares result tables and CSV exports, and ReportLab generates downloadable PDF reports with vector temperature charts. Tests verify the model, learning modules, reports, Streamlit integration, input validation, and API behavior.
 
 ## 3. Introduction
 
@@ -167,6 +167,7 @@ The project files use the following technologies:
 - **Pydantic** for API request and response validation.
 - **NumPy** for time samples and exponential calculations.
 - **Pandas** for simulation tables and CSV data.
+- **ReportLab** for validated, multi-page PDF experiment reports and vector-drawn charts.
 - **Pytest** and FastAPI's `TestClient` for automated tests.
 - **Custom CSS** and Streamlit theme configuration for the visual design.
 
@@ -180,23 +181,23 @@ The Streamlit app in `app.py` provides five navigation sections:
 
 - **Home:** introduces the model and the cooling and heating processes, with an action to open the simulator.
 - **Simulator:** collects temperatures, \(k\), duration, time unit, and graph resolution. It displays the detected mode, six result metrics, three Plotly chart views, a data table, and a CSV download. Reset controls clear the active simulation or saved experiments.
-- **Mathematics:** explains the equation, derivative, continuity, asymptotic limit, equilibrium, and sampled sequences.
-- **Experiments:** presents the three required preset scenarios, accepts saved runs, and compares selected cases with a chart and summary table.
+- **Mathematics:** explains the equation, derivative, continuity, asymptotic limit, equilibrium, and sampled sequences. Interactive modules explore limits, continuity, derivative behavior, exponential decay, and illustrative applications through the shared calculation engine.
+- **Experiments:** presents the required preset scenarios, accepts and compares editable virtual trial matrices, and provides combined CSV export and PDF experiment reports.
 - **About:** describes the educational purpose, technologies, assumptions, and limitations.
 
 For each run, the frontend validates input using `SimulationRequest` or `CompareRequest` from `backend/schemas.py`, then calls the shared `simulate` function from `backend/math_engine.py`. No network request or separately hosted backend is required by the frontend.
 
 ### Backend
 
-`backend/main.py` defines the FastAPI routes. `backend/schemas.py` limits and validates request values, including temperatures, positive \(k\), duration, time unit, and graph resolution. `backend/services.py` passes validated requests to `backend/math_engine.py`. The mathematical engine returns the sampled time, temperature, derivative, ambient difference, mode, and summary values.
+`backend/main.py` defines the FastAPI routes. `backend/schemas.py` limits and validates request values, including temperatures, positive \(k\), duration, time unit, and graph resolution. `backend/services.py` passes validated requests to `backend/math_engine.py`. The mathematical engine returns the sampled time, temperature, derivative, ambient difference, mode, and summary values. `backend/reporting.py` validates report configurations against the shared request schema, recalculates through that same engine, and formats the result as a PDF; it does not duplicate the temperature model.
 
 The simulation accepts temperatures from absolute zero through 10,000 °C, \(0<k\leq10\), a positive duration up to 100,000 selected time units, and 2–1001 graph points. The constant ambient-temperature model and the selected time unit are stated in the interface and documentation.
 
 ## 13. Testing methodology
 
-Testing combines unit tests for the mathematical engine, API tests using FastAPI's `TestClient`, and functional checks of the Streamlit interface. The automated tests verify the three required cases against the analytical formula and derivative, equilibrium, heating/cooling direction, short-duration behavior, graph resolutions, invalid inputs, and API routes. Frontend calculations use those same validated requests and mathematical engine functions in-process.
+Testing combines unit tests for the mathematical engine, API tests using FastAPI's `TestClient`, and functional checks of the Streamlit interface. The automated tests verify the required cases against the analytical formula and derivative, equilibrium, heating/cooling direction, short-duration behavior, graph resolutions, invalid inputs, API routes, learning-module rendering, PDF content generation and input validation, and Streamlit simulation integration. Frontend calculations use the same validated requests and mathematical engine functions in-process.
 
-During the final review, the existing suite completed with **23 passing tests**. Streamlit AppTest checks rendered the interface and exercised the direct calculation path, charts, CSV download control, resets, and scenario comparison. The required cases were also run through the shared engine and API. The full test record and exact outputs are in [`TESTING.md`](./TESTING.md).
+During this review, the complete suite completed with **47 passing tests**. Streamlit AppTest checks exercised the interactive mathematics views and simulator integration. The rendered Home page was checked at desktop and narrow viewport widths; detailed test results are in [`TESTING.md`](./TESTING.md).
 
 ## 14. Three experimental results
 
@@ -230,7 +231,7 @@ The near-equilibrium case begins only 10 °C from the surroundings and uses a sm
 
 ## 17. Conclusion
 
-ThermoLab implements Newton's law as a functional simulator and uses it to demonstrate how exponential behavior connects to derivatives, continuity, limits, and convergence. The application distinguishes cooling, heating, and equilibrium, provides interactive graphs and scenario comparisons, and calculates in-process with a shared mathematical engine. A separate FastAPI interface remains available for local API use. Verification confirmed that the required outputs agree with the implemented equation and that the interface and API tests pass.
+ThermoLab implements Newton's law as a functional simulator and uses it to demonstrate how exponential behavior connects to derivatives, continuity, limits, and convergence. The application distinguishes cooling, heating, and equilibrium, provides interactive graphs and scenario comparisons, interactive analysis tools, and downloadable CSV and PDF reports. Calculations use a shared mathematical engine. A separate FastAPI interface remains available for local API use. Verification confirmed that the required outputs agree with the implemented equation and that all 47 automated tests pass.
 
 The model's simplicity makes the mathematical relationships clear, but it also limits its physical accuracy. Its results should be interpreted as an idealized educational demonstration rather than measurements or engineering predictions.
 
